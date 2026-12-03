@@ -1,0 +1,33 @@
+[package]
+name = "mks-xdrive-mini"
+description = "Open-FF-Wheel firmware for the MKS XDrive Mini (STM32F405RG)"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+# Built for thumbv7em-none-eabihf, so it has its own workspace.
+[workspace]
+
+[dependencies]
+drive-hal = { path = "../../crates/drive-hal" }
+foc-core = { path = "../../crates/foc-core" }
+
+embassy-stm32 = { version = "0.6", features = ["stm32f405rg", "defmt", "time-driver-tim4", "exti", "unstable-pac"] }
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread", "defmt"] }
+embassy-time = { version = "0.5", features = ["defmt", "defmt-timestamp-uptime", "tick-hz-1_000_000"] }
+cortex-m = { version = "0.7", features = ["inline-asm", "critical-section-single-core"] }
+cortex-m-rt = "0.7"
+defmt = "1"
+defmt-rtt = "1"
+panic-probe = { version = "1", features = ["print-defmt"] }
+
+[profile.dev]
+opt-level = "s"
+debug = 2
+
+[profile.release]
+debug = 2
+lto = "fat"
+codegen-units = 1
+opt-level = 3

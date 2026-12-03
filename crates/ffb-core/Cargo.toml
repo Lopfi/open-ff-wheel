@@ -1,0 +1,11 @@
+[package]
+name = "ffb-core"
+description = "HID PID force feedback effect engine and local effects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+

@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/drive-hal",
+    "crates/foc-core",
+    "crates/ffb-core",
+    "crates/hid-pid",
+    "crates/protocol",
+    "crates/safety",
+    "crates/can-ext",
+    "sim",
+    "app",
+    "tools",
+]
+# Board crates are built for the MCU target and have their own workspace
+# (see boards/*/Cargo.toml), so `cargo test` at the root stays host-only.
+exclude = ["boards/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Lopfi/open-ff-wheel"
+rust-version = "1.85"
+
+[workspace.dependencies]
+drive-hal = { path = "crates/drive-hal" }
+foc-core = { path = "crates/foc-core" }
+ffb-core = { path = "crates/ffb-core" }
+hid-pid = { path = "crates/hid-pid" }
+protocol = { path = "crates/protocol" }
+safety = { path = "crates/safety" }
+can-ext = { path = "crates/can-ext" }
+sim = { path = "sim" }
+libm = "0.2"

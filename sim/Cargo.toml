@@ -1,0 +1,14 @@
+[package]
+name = "sim"
+description = "Motor and steering wheel plant model for host-side testing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+drive-hal.workspace = true
+
+[dev-dependencies]
+foc-core.workspace = true
