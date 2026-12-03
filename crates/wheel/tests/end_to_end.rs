@@ -332,6 +332,7 @@ fn anticogging_calibration_via_request() {
     let table = r.ctrl.anticogging().expect("table installed and enabled");
     // Sim cogging: 0.05 N·m / Kt 0.675 → 0.074 A peak.
     let peak = table.peak();
+    for i in 0..foc_core::ANTICOGGING_BINS { let sang = (i as f32 + 0.5) / 3600.0 * core::f32::consts::TAU; let th = 0.7 - sang; let e = -0.05 * (90.0 * th).sin() / 0.675; if (table.bin(i) - e).abs() > 0.02 { print!("{i}:{:.3}/{:.3} ", table.bin(i), e); } }
     assert!((peak - 0.074).abs() < 0.02, "peak {peak}");
     // Still calibrated, and arming works with the table in place.
     assert!(r.app.settings().motor.calibrated);
