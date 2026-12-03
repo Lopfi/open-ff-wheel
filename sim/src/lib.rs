@@ -137,7 +137,9 @@ pub struct SimBoard {
     pub external_torque: f32,
     id: f32,
     iq: f32,
-    theta_m: f32,
+    /// Unwrapped mechanical angle. `f64`: at slow speeds the per-substep
+    /// increment (≈ 1e-7 rad) is below `f32` resolution at a few radians.
+    theta_m: f64,
     omega_m: f32,
     duties: Phases<f32>,
     enabled: bool,
@@ -168,7 +170,7 @@ impl SimBoard {
 
     /// True mechanical angle, unwrapped (rad).
     pub fn true_position(&self) -> f32 {
-        self.theta_m
+        self.theta_m as f32
     }
 
     /// True mechanical velocity (rad/s).
@@ -193,7 +195,7 @@ impl SimBoard {
 
     /// Set the rotor state directly (test setup).
     pub fn set_rotor(&mut self, theta_m: f32, omega_m: f32) {
-        self.theta_m = theta_m;
+        self.theta_m = theta_m as f64;
         self.omega_m = omega_m;
     }
 
@@ -203,7 +205,7 @@ impl SimBoard {
     }
 
     fn theta_e(&self) -> f32 {
-        self.theta_m * self.cfg.motor.pole_pairs as f32
+        (self.theta_m * self.cfg.motor.pole_pairs as f64).rem_euclid(core::f64::consts::TAU) as f32
     }
 
     fn phase_currents_true(&self) -> Phases<f32> {
@@ -254,11 +256,13 @@ impl SimBoard {
             }
 
             let t_em = m.torque_constant() * self.iq;
-            let t_cog = m.cogging_amplitude * (m.cogging_periods as f32 * self.theta_m).sin();
+            let t_cog = m.cogging_amplitude
+                * ((m.cogging_periods as f64 * self.theta_m).rem_euclid(core::f64::consts::TAU) as f32)
+                    .sin();
             let t_fric = w.viscous * self.omega_m + w.coulomb * (self.omega_m / 0.01).tanh();
             let alpha = (t_em + t_cog + self.external_torque - t_fric) / w.inertia;
             self.omega_m += alpha * h;
-            self.theta_m += self.omega_m * h;
+            self.theta_m += (self.omega_m * h) as f64;
         }
         self.time_s += self.cfg.pwm_period as f64;
 
@@ -308,8 +312,8 @@ impl CurrentSensor for SimBoard {
 impl AngleSensor for SimBoard {
     fn angle(&mut self) -> Result<f32, AngleError> {
         let dir = if self.cfg.encoder_inverted { -1.0 } else { 1.0 };
-        let a = dir * self.theta_m + self.cfg.encoder_offset;
-        let a = a.rem_euclid(TAU);
+        let a = (dir * self.theta_m + self.cfg.encoder_offset as f64)
+            .rem_euclid(core::f64::consts::TAU) as f32;
         let counts = self.cfg.encoder_counts as f32;
         let q = (a / TAU * counts).floor() % counts;
         Ok(q / counts * TAU)

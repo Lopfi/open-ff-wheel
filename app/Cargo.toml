@@ -7,5 +7,28 @@ license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
 
-[dependencies]
+[[bin]]
+name = "ffwheel-app"
+path = "src/main.rs"
 
+[dependencies]
+protocol = { workspace = true, features = ["std"] }
+ffwheel-tools = { path = "../tools" }
+postcard-rpc = { version = "0.12.1", features = ["use-std", "raw-nusb"] }
+postcard = { version = "1.1", features = ["use-std"] }
+heapless = "0.9"
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros", "time", "sync", "process", "io-util"] }
+anyhow = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+directories = "6.0"
+# `glow` (OpenGL) instead of the default `wgpu` renderer keeps the build
+# small; x11 + wayland windowing are loaded at runtime (no -dev packages needed).
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "x11", "wayland", "accesskit", "clipboard", "links"] }
+egui_plot = "0.39"
+# xdg-portal only (no GTK): file dialogs via the desktop portal on Linux.
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
+
+[dev-dependencies]
+tempfile = "3"

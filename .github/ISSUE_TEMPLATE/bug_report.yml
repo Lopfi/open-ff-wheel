@@ -1,0 +1,41 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version / commit
+      placeholder: "e.g. v0.1.0 or 2379cbb"
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Board and revision
+      placeholder: "e.g. MKS XDrive Mini V1.0"
+    validations:
+      required: true
+  - type: input
+    id: motor
+    attributes:
+      label: Motor and power supply
+      placeholder: "e.g. 6.5\" hoverboard motor, 36 V 10 A PSU, brake resistor connected"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: defmt/RTT output, fault log from the app or `ffwheel-tools faults`.
+      render: text

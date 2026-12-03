@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: boards/mks-xdrive-mini
+      - run: cargo install flip-link --locked
+      - run: cargo install cargo-binutils --locked
+      - name: Build firmware
+        working-directory: boards/mks-xdrive-mini
+        run: |
+          cargo build --release
+          cargo objcopy --release -- -O binary ../../ffwheel-mks-xdrive-mini.bin
+          cp target/thumbv7em-none-eabihf/release/mks-xdrive-mini ../../ffwheel-mks-xdrive-mini.elf
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ffwheel-mks-xdrive-mini.bin
+            ffwheel-mks-xdrive-mini.elf
+
+  host-tools:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            suffix: linux-x86_64
+          - os: windows-latest
+            suffix: windows-x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - uses: Swatinem/rust-cache@v2
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libudev-dev libxkbcommon-dev libgl1-mesa-dev
+      - run: cargo build --release -p ffwheel-app -p ffwheel-tools
+      - name: Package
+        shell: bash
+        run: |
+          mkdir dist
+          cp target/release/ffwheel-app* target/release/ffwheel* dist/ 2>/dev/null || true
+          rm -f dist/*.d dist/*.pdb
+          cp -r packaging dist/ 2>/dev/null || true
+          7z a ffwheel-host-${{ matrix.suffix }}.zip ./dist/*
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: ffwheel-host-${{ matrix.suffix }}.zip

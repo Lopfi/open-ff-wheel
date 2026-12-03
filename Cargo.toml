@@ -8,6 +8,8 @@ members = [
     "crates/protocol",
     "crates/safety",
     "crates/can-ext",
+    "crates/sensors",
+    "crates/wheel",
     "sim",
     "app",
     "tools",
@@ -31,5 +33,7 @@ hid-pid = { path = "crates/hid-pid" }
 protocol = { path = "crates/protocol" }
 safety = { path = "crates/safety" }
 can-ext = { path = "crates/can-ext" }
+sensors = { path = "crates/sensors" }
+wheel = { path = "crates/wheel" }
 sim = { path = "sim" }
 libm = "0.2"

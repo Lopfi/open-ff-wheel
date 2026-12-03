@@ -76,6 +76,8 @@ crates/
   protocol/      Config + telemetry messages shared by firmware and app (postcard, versioned)
   safety/        Fault state machine, limits, arming, watchdog policy
   can-ext/       CAN extension protocol (shared with extension node firmware)
+  sensors/       DRV8301 + AS5047P drivers, ADC conversions (embedded-hal)
+  wheel/         Board-independent application: settings, safety, calibration sequencing, FFB → torque
 boards/
   mks-xdrive-mini/   First board target (binary)
   odrive-v36/        Planned
@@ -103,7 +105,8 @@ docs/            Hardware notes, pin maps, protocol specs
 
 ## Getting started (development)
 
-> ⚠️ Nothing spins a motor yet. Follow PLAN.md Phase 0–1. Pin map: [docs/hardware/xdrive-mini-pinmap.md](docs/hardware/xdrive-mini-pinmap.md).
+> ⚠️ The firmware is complete enough to build and is tested end to end in simulation, but it has **not been run on hardware yet**. Follow PLAN.md for bring-up.
+> Pin map: [docs/hardware/xdrive-mini-pinmap.md](docs/hardware/xdrive-mini-pinmap.md) · user guide: [docs/user-guide.md](docs/user-guide.md) · porting: [docs/porting.md](docs/porting.md).
 
 ### Toolchain
 
@@ -135,7 +138,7 @@ dfu-util -a 0 -s 0x08000000:leave -D ferrowheel.bin
 ### Host tests
 
 ```sh
-cargo test        # host crates; board crates live in their own workspaces under boards/
+cargo test        # host crates incl. the simulator end-to-end tests; board crates live in their own workspaces under boards/
 ```
 
 ---

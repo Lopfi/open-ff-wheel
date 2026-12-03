@@ -12,15 +12,29 @@ publish = false
 [dependencies]
 drive-hal = { path = "../../crates/drive-hal" }
 foc-core = { path = "../../crates/foc-core" }
+safety = { path = "../../crates/safety" }
+sensors = { path = "../../crates/sensors" }
+protocol = { path = "../../crates/protocol" }
 
 embassy-stm32 = { version = "0.6", features = ["stm32f405rg", "defmt", "time-driver-tim4", "exti", "unstable-pac"] }
-embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread", "defmt"] }
+embassy-executor = { version = "0.10", features = ["platform-cortex-m", "executor-thread", "executor-interrupt", "defmt"] }
 embassy-time = { version = "0.5", features = ["defmt", "defmt-timestamp-uptime", "tick-hz-1_000_000"] }
 cortex-m = { version = "0.7", features = ["inline-asm", "critical-section-single-core"] }
 cortex-m-rt = "0.7"
 defmt = "1"
 defmt-rtt = "1"
 panic-probe = { version = "1", features = ["print-defmt"] }
+sequential-storage = "8"
+embassy-embedded-hal = "0.6"
+embassy-futures = "0.1"
+embassy-usb = { version = "0.6", default-features = false, features = ["defmt"] }
+wheel = { path = "../../crates/wheel" }
+hid-pid = { path = "../../crates/hid-pid" }
+heapless = "0.9"
+static_cell = "2"
+portable-atomic = { version = "1", features = ["critical-section"] }
+embassy-sync = "0.8"
+embedded-hal = "1.0"
 
 [profile.dev]
 opt-level = "s"

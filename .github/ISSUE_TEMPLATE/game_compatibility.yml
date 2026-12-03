@@ -1,0 +1,35 @@
+name: Game compatibility report
+description: How force feedback works (or doesn't) in a specific game
+labels: [game-compat]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game and version
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Windows, Linux (Proton), Linux (native), other]
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version / commit
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: [Works well, Works with issues, Wheel detected but no FFB, Not detected]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Wrong direction, oscillation, missing effects, which effects the game uses (effect inspector), settings used.

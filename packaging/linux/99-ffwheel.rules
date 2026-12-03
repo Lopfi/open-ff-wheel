@@ -1,0 +1,24 @@
+# udev rules for Open-FF-Wheel: lets the logged-in user talk to the wheel
+# (companion app / `ffwheel` CLI) and flash it via the STM32 DFU bootloader
+# without root.
+#
+# Install:
+#   sudo cp 99-ffwheel.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# then unplug/replug the device.
+#
+# TAG+="uaccess" grants access to the user on the active local seat
+# (systemd-logind). On systems without logind, the GROUP="plugdev" fallback
+# applies: add yourself to that group.
+#
+# NOTE: 1209:0001 is the pid.codes *test* VID/PID used during development
+# (placeholder, see protocol::usb). Update this file when the project gets
+# its own PID.
+
+# Open-FF-Wheel (vendor bulk interface used by the app, raw USB via usbfs)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="0001", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+# Open-FF-Wheel HID interface (hidraw), for tools that read the wheel directly
+KERNEL=="hidraw*", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="0001", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+# STM32 ROM DFU bootloader (firmware updates with dfu-util)
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE="0660", GROUP="plugdev", TAG+="uaccess"

@@ -1,0 +1,21 @@
+[package]
+name = "wheel"
+description = "Board-independent wheel application: settings, safety, calibration sequencing and FFB → torque"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+drive-hal.workspace = true
+foc-core.workspace = true
+safety.workspace = true
+protocol.workspace = true
+libm.workspace = true
+ffb-core.workspace = true
+hid-pid.workspace = true
+heapless = { version = "0.9", default-features = false }
+
+[dev-dependencies]
+sim.workspace = true

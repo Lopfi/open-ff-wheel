@@ -5,13 +5,20 @@
 #![no_std]
 #![deny(missing_docs)]
 
+pub mod anticogging;
+pub mod calibration;
+pub mod controller;
 pub mod current_loop;
 pub mod estimator;
 pub mod open_loop;
 pub mod pi;
+pub mod step_response;
 pub mod svpwm;
 pub mod transforms;
 
+pub use anticogging::{AnticoggingConfig, AnticoggingTable, ANTICOGGING_BINS};
+pub use controller::{Command, MotorConfig, MotorController};
+pub use step_response::{StepAxis, StepResponseConfig, StepResponseRecord};
 pub use current_loop::{CurrentLoop, CurrentLoopInput, CurrentLoopOutput};
 pub use estimator::{PllEstimator, PositionTracker, Turns};
 pub use open_loop::OpenLoop;

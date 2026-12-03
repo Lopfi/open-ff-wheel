@@ -241,16 +241,16 @@ Bench PSU at 12–24 V, current limit ~1 A, **small motor**, brake resistor conn
 
 ## Phase 9 — Companion app MVP (`app/`)
 
-- [ ] egui/eframe skeleton; device discovery + connect via `nusb`; version check
-- [ ] **Dashboard:** status, faults, Vbus, temps, position, torque, armed state, big E-STOP button
-- [ ] **Wheel settings:** rotation range, max torque, overall gain, per-effect gains, endstop stiffness, idle spring/damper/friction/inertia, filters
-- [ ] **Motor setup wizard:** pole pairs, R/L measurement, encoder calibration, direction check, recenter
-- [ ] **Live scope:** select channels (Id, Iq, Vbus, temp, position, velocity, per-effect contributions), pause, zoom, CSV export
-- [ ] **Effect inspector:** live list of PID effects the game has created/playing with parameters
-- [ ] **Fault log** viewer
-- [ ] **Profiles:** save/load to file, per-game profiles
-- [ ] **Firmware update:** reboot to DFU + flash `.bin` (Rust DFU crate)
-- [ ] Packaging: Windows installer/zip, Linux AppImage, udev rules file
+- [x] egui/eframe skeleton; device discovery + connect via `nusb`; version check (`--demo` runs against a simulated device; real USB 🧪)
+- [x] **Dashboard:** status, faults, Vbus, temps, position, torque, armed state, big E-STOP button
+- [x] **Wheel settings:** rotation range, max torque, overall gain, per-effect gains, endstop stiffness, idle spring/damper/friction/inertia, filters
+- [x] **Motor setup wizard:** pole pairs, R/L measurement, encoder calibration, direction check, recenter
+- [x] **Live scope:** select channels (Id, Iq, Vbus, temp, position, velocity, per-effect contributions), pause, zoom, CSV export
+- [ ] **Effect inspector:** live list of PID effects the game has created/playing with parameters (stand-in: live per-effect contribution bars; a full list needs a new endpoint)
+- [x] **Fault log** viewer
+- [x] **Profiles:** save/load to file, per-game profiles
+- [ ] **Firmware update:** reboot to DFU + flash `.bin` (Rust DFU crate) (works via `dfu-util` if installed; native Rust DFU still open)
+- [ ] Packaging: Windows installer/zip, Linux AppImage, udev rules file (udev rules + `packaging/README.md`; release workflow zips binaries; no installer/AppImage yet)
 
 **✅ Done when:** a new user can flash, calibrate and configure a wheel without touching a terminal.
 

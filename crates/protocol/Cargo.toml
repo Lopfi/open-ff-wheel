@@ -7,5 +7,14 @@ license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
 
-[dependencies]
+[features]
+default = []
+## Host-side conveniences (std error impls, std for serde/postcard).
+std = ["serde/std", "postcard/use-std", "postcard-schema/use-std"]
 
+[dependencies]
+postcard-rpc = { version = "0.12.1", default-features = false }
+postcard = { version = "1.1", default-features = false }
+postcard-schema = { version = "0.2.6", default-features = false, features = ["derive", "heapless-v0_9"] }
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+heapless = { version = "0.9", default-features = false, features = ["serde"] }

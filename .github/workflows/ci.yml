@@ -17,11 +17,13 @@ jobs:
       # rust-toolchain.toml selects the toolchain, components and targets.
       - run: rustup show
       - uses: Swatinem/rust-cache@v2
+      # eframe/egui (companion app) needs a few system libraries to link.
+      - run: sudo apt-get update && sudo apt-get install -y libudev-dev libxkbcommon-dev libgl1-mesa-dev
       - run: cargo fmt --all --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
       - name: no_std crates build for Cortex-M4F
-        run: cargo build --target thumbv7em-none-eabihf -p drive-hal -p foc-core -p ffb-core -p hid-pid -p protocol -p safety -p can-ext
+        run: cargo build --target thumbv7em-none-eabihf -p drive-hal -p foc-core -p ffb-core -p hid-pid -p protocol -p safety -p can-ext -p sensors -p wheel
 
   boards:
     name: Board ${{ matrix.board }}

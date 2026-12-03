@@ -1,0 +1,13 @@
+[package]
+name = "sensors"
+description = "Drivers for gate drivers, encoders and analog sensors (embedded-hal based)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+drive-hal = { workspace = true }
+libm = { workspace = true }
+embedded-hal = "1.0"
