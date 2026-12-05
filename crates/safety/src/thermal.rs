@@ -155,7 +155,7 @@ impl ThermalModel {
 /// `e^(−x)` for `x ≥ 0` (no `libm` dependency in this crate): Taylor series
 /// on `x / 2ⁿ`, then squared `n` times. Relative error < 1e-6.
 fn exp_neg(x: f32) -> f32 {
-    if !(x > 0.0) {
+    if x.is_nan() || x <= 0.0 {
         return 1.0;
     }
     if x > 80.0 {
@@ -176,11 +176,14 @@ fn exp_neg(x: f32) -> f32 {
 
 /// Square root by Newton iteration (`x ≥ 0`).
 fn sqrt(x: f32) -> f32 {
-    if !(x > 0.0) || !x.is_finite() {
-        return if x == f32::INFINITY { x } else { 0.0 };
+    if x.is_nan() || x <= 0.0 {
+        return 0.0;
+    }
+    if x.is_infinite() {
+        return x;
     }
     let mut r = if x > 1.0 { x } else { 1.0 };
-    for _ in 0..64 {
+    for _ in 0..128 {
         let next = 0.5 * (r + x / r);
         if next >= r {
             break;
@@ -253,7 +256,11 @@ mod tests {
         }
         let ss = m.steady_state(8.0);
         assert!(ss > 25.0 + 38.4 + 5.0);
-        assert!((m.temperature() - ss).abs() < 0.05, "{} {ss}", m.temperature());
+        assert!(
+            (m.temperature() - ss).abs() < 0.05,
+            "{} {ss}",
+            m.temperature()
+        );
         let ic = m.continuous_current(ss);
         assert!((ic - 8.0).abs() < 0.01);
     }

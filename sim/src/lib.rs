@@ -257,7 +257,8 @@ impl SimBoard {
 
             let t_em = m.torque_constant() * self.iq;
             let t_cog = m.cogging_amplitude
-                * ((m.cogging_periods as f64 * self.theta_m).rem_euclid(core::f64::consts::TAU) as f32)
+                * ((m.cogging_periods as f64 * self.theta_m).rem_euclid(core::f64::consts::TAU)
+                    as f32)
                     .sin();
             let t_fric = w.viscous * self.omega_m + w.coulomb * (self.omega_m / 0.01).tanh();
             let alpha = (t_em + t_cog + self.external_torque - t_fric) / w.inertia;

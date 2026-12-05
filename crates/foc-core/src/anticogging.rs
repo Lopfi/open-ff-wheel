@@ -93,7 +93,8 @@ impl AnticoggingTable {
         a + (b - a) * frac
     }
 
-    /// Largest absolute compensation current (A).
+    /// Largest absolute compensation current (A). Scans the whole table:
+    /// not for the current-loop ISR.
     pub fn peak(&self) -> f32 {
         (0..ANTICOGGING_BINS)
             .map(|i| libm::fabsf(self.bin(i)))
@@ -212,6 +213,9 @@ pub struct AnticoggingCalibration {
     velocity: f32,
     /// Bin being accumulated, if recording.
     cur_bin: Option<usize>,
+    /// `cur_bin` was entered mid-bin (first bin of a recording): too few
+    /// samples to store; the pass covers it again at its end.
+    partial: bool,
     acc: f32,
     acc_n: u32,
     fwd_seen: [u32; WORDS],
@@ -219,6 +223,8 @@ pub struct AnticoggingCalibration {
     bwd_count: usize,
     sum: f32,
     sum_sq: f32,
+    min: f32,
+    max: f32,
     friction_sum: f32,
     friction_n: u32,
 }
@@ -252,6 +258,7 @@ impl AnticoggingCalibration {
             integral: 0.0,
             velocity: 0.0,
             cur_bin: None,
+            partial: false,
             acc: 0.0,
             acc_n: 0,
             fwd_seen: [0; WORDS],
@@ -259,6 +266,8 @@ impl AnticoggingCalibration {
             bwd_count: 0,
             sum: 0.0,
             sum_sq: 0.0,
+            min: f32::MAX,
+            max: f32::MIN,
             friction_sum: 0.0,
             friction_n: 0,
         }
@@ -297,6 +306,8 @@ impl AnticoggingCalibration {
                 let v = q as f32 * table.scale;
                 self.sum += v;
                 self.sum_sq += v * v;
+                self.min = self.min.min(v);
+                self.max = self.max.max(v);
             }
             _ => {}
         }
@@ -314,6 +325,7 @@ impl AnticoggingCalibration {
         let bin = AnticoggingTable::bin_index(theta_m);
         let Some(cur) = self.cur_bin else {
             self.cur_bin = Some(bin);
+            self.partial = true;
             self.acc = iq;
             self.acc_n = 1;
             return Ok(());
@@ -336,7 +348,9 @@ impl AnticoggingCalibration {
         }
         let avg = self.acc / self.acc_n as f32;
         // Bins skipped in a single period get the same value.
-        for k in 0..ahead {
+        let first = if self.partial { 1 } else { 0 };
+        self.partial = false;
+        for k in first..ahead {
             let b = if forward {
                 (cur + k) % n
             } else {
@@ -397,7 +411,10 @@ impl AnticoggingCalibration {
                     self.phase = Phase::SettleBackward;
                     self.cur_bin = None;
                 }
-                (c.speed, self.phase == Phase::Forward && self.target > OVERLAP)
+                (
+                    c.speed,
+                    self.phase == Phase::Forward && self.target > OVERLAP,
+                )
             }
             Phase::Backward => {
                 self.n += 1;
@@ -444,8 +461,11 @@ impl AnticoggingCalibration {
         } else {
             0.0
         };
+        // O(1): this runs in the current-loop ISR, a scan of the table
+        // would overrun the period.
+        let peak = (self.max - mean).max(mean - self.min);
         AnticoggingStep::Done(Ok(AnticoggingSummary {
-            peak: table.peak(),
+            peak,
             rms: libm::sqrtf(var),
             bias: mean,
             friction: libm::fabsf(friction),

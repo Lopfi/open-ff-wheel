@@ -1,72 +1,59 @@
-# Open-FF-Wheel user guide
+# Getting started
 
-> ⚠️ **Status: pre-release.** The firmware builds and is tested in simulation, but has **not yet been run on real hardware**. Until the bring-up phases in PLAN.md are complete, this guide describes the intended procedure, and only developers with a current-limited bench supply should try it.
+> ⚠️ **Pre-release.** The firmware is complete and tested end to end in simulation, but it has **not been run on real hardware yet**. Until the bring-up in PLAN.md is done, only developers with a current-limited bench supply should try it. Read [Safety](safety.md) first.
 
 ## What you need
 
-- MKS XDrive Mini (STM32F405, onboard AS5047P encoder and DRV8301)
-- A BLDC/PMSM motor, e.g. a hoverboard hub motor, with the encoder magnet centred on the shaft (diametrically magnetised, 1–3 mm air gap to the AS5047P)
-- Power supply 12–48 V (≤ 56 V absolute maximum)
-- **The brake resistor that comes with the board — always connected**
-- USB-C cable
-- For flashing without a debug probe: `dfu-util`
+- **Board:** MKS XDrive Mini (STM32F405 with onboard AS5047P encoder and DRV8301 gate driver)
+- **Motor:** a BLDC/PMSM motor, e.g. a hoverboard hub motor, with a diametrically magnetised magnet centred on the shaft, 1–3 mm from the encoder chip
+- **Power supply:** 12–48 V (56 V absolute maximum). For first runs, a current-limited bench supply.
+- **Brake resistor:** the one that comes with the board. Always connect it.
+- **USB-C cable**
+- **The companion app:**
+  - Windows `.exe` or installer, or the Linux AppImage, from the [releases page](https://github.com/Lopfi/open-ff-wheel/releases)
+  - or from source: `cargo run --release -p ffwheel-app`
 
 ## Wiring
 
-1. Motor phases to the three motor terminals (order doesn't matter: calibration detects the direction).
-2. Brake resistor to the AUX / brake terminals.
-3. Power supply to the DC input. **Use a current-limited bench supply for the first power-up.**
-4. USB-C to the PC.
+1. The motor phases go to the three motor terminals. The order doesn't matter: calibration detects the direction.
+2. The brake resistor goes to the brake/AUX terminals.
+3. The power supply goes to the DC input, through a switch you can reach.
+4. USB-C goes to the PC.
 
-Keep hands off the wheel while flashing, calibrating or changing settings. Have a power switch within reach.
+## Five steps to a working wheel
 
-## Flashing
+1. **Flash the firmware.** See [Flashing](flashing.md).
+2. **Connect.** Open the app and go to **Connection** → *Scan* → *Connect*. The dashboard should show *Idle* and your supply voltage.
+3. **Motor setup.** Run the **Motor setup wizard**: resistance, inductance, encoder, optionally anticogging, then recenter and save. See [Calibration](calibration.md).
+4. **Basic settings.** In **Wheel settings**, set the rotation range (e.g. 900°) and a low max torque (2–3 N·m). Then **Apply** and **Save to flash**. See [Settings reference](settings-reference.md).
+5. **Arm and drive.** Press **Arm** and start a game. The wheel is a standard DirectInput force-feedback controller and needs no driver. Tune the feel with [FFB tuning](ffb-tuning.md).
 
-**Over USB (no probe):**
+The big **E-STOP** button (or the Esc key) disarms the wheel immediately.
 
-1. Hold the BOOT button, tap RESET, release BOOT. The board enumerates as "STM32 BOOTLOADER".
-2. `dfu-util -a 0 -s 0x08000000:leave -D ffwheel-mks-xdrive-mini.bin`
+At power-up the wheel must be **within ±180° of center**. The encoder only knows the angle within one turn.
 
-Later updates: use *Firmware → Reboot to DFU* in the app (or `ffwheel dfu`), then flash as above.
+## Without the app
 
-**With an SWD probe:** `cd boards/mks-xdrive-mini && cargo run --release`.
+Every function is also available in the `ffwheel` command-line tool:
 
-On Linux, install `packaging/linux/99-ffwheel.rules` into `/etc/udev/rules.d/` so the app can access the device without root.
+```sh
+ffwheel info                    # firmware/protocol version, board, serial
+ffwheel status                  # live status stream
+ffwheel calibrate all           # motor setup (the wheel turns!)
+ffwheel recenter
+ffwheel set wheel.rotation_range_deg 900
+ffwheel save
+ffwheel arm
+ffwheel faults                  # fault log
+ffwheel params                  # list of all settings
+```
 
-## First setup
+## Trying the app without hardware
 
-In the companion app (`ffwheel-app`), or with the CLI (`ffwheel`):
+`ffwheel-app --demo` runs the app against a simulated wheel. It's a good way to explore every screen first.
 
-1. **Connect.** The status should show *Idle* and the bus voltage.
-2. **Motor setup wizard** / `ffwheel calibrate all`:
-   - measures phase resistance and inductance,
-   - **turns the motor slowly back and forth** to find the encoder offset, direction and pole pairs.
+## More
 
-   The wheel must be free to turn. Check that the detected pole pairs match your motor (hoverboard motors: usually 15).
-3. **Center the wheel** physically and press *Recenter* / `ffwheel recenter`.
-4. Set the **rotation range** (e.g. 900°) and **max torque** (start low, e.g. 2 N·m).
-5. **Save to flash** / `ffwheel save`.
-6. **Arm** / `ffwheel arm`. Torque ramps in over 0.5 s.
-
-At power-on the wheel must be within ±180° of center. The encoder is single-turn, so the firmware can't tell which revolution it is in after a reboot.
-
-## Using it in games
-
-The wheel appears as a standard DirectInput force-feedback game controller ("Open-FF-Wheel direct drive"). No driver is needed. Check it in `joy.cpl` (Windows) or with `evtest` / `fftest` (Linux).
-
-## Troubleshooting
-
-| Symptom | Likely cause / fix |
-|---|---|
-| Status stays *Boot* | Current-sense offset measurement didn't finish. Check the 12–48 V supply and the defmt log. |
-| `not_calibrated` | Run the motor setup wizard. |
-| Calibration fails with "open circuit" | A phase is not connected, or the current scaling is wrong. |
-| Calibration fails with "pole pair mismatch" | Magnet off-centre or slipping, wheel blocked during the sweep, or a load too heavy for the calibration current. |
-| `encoder` fault | Magnet missing or misaligned, or air gap wrong. |
-| `undervoltage` / `overvoltage` | Supply outside the configured limits. On overvoltage while back-driving, check the brake resistor. |
-| `fet_overtemp` | Torque is derated from 80 °C and trips at 100 °C. Improve cooling or lower max torque. |
-| `host_timeout` | The PC stopped talking to the wheel. Torque fades out and comes back when traffic resumes. |
-| `watchdog` | The firmware hung and was reset. Please report it with the fault log (`ffwheel faults`). |
-| FFB direction reversed in a game | Check the game's invert option first, then report it with the game compatibility template. |
-
-Please report problems using the GitHub issue templates.
+- [Safety](safety.md)
+- [Troubleshooting](troubleshooting.md)
+- [MKS XDrive Mini pin map](hardware/xdrive-mini-pinmap.md)

@@ -11,6 +11,16 @@ use protocol::{ParamId, ParamValue, ScopeBatch, ScopeChannel, ScopeConfig, Setti
 pub const DEMO_LOOP_HZ: f32 = 2000.0;
 /// Seconds a calibration step takes in the demo.
 const CAL_STEP_S: f32 = 1.5;
+/// Seconds the demo anticogging run takes (the real one takes minutes).
+const ANTICOGGING_S: f32 = 3.0;
+
+/// Simulated duration of one calibration step.
+fn cal_step_s(kind: CalibrationKind) -> f32 {
+    match kind {
+        CalibrationKind::Anticogging => ANTICOGGING_S,
+        _ => CAL_STEP_S,
+    }
+}
 /// Wheel inertia (kg·m²) of the simulated rim + motor.
 const INERTIA: f32 = 0.05;
 
@@ -257,12 +267,14 @@ impl FakeDevice {
                 m.direction_inverted = true;
                 m.calibrated = true;
             }
+            // The demo has no cogging to measure; the run just succeeds.
+            CalibrationKind::Anticogging => {}
             CalibrationKind::All => unreachable!("expanded on start"),
         }
         match self.cal_queue.first() {
             Some(&next) => {
                 self.state = DeviceState::Calibrating(next);
-                self.cal_left_s = CAL_STEP_S;
+                self.cal_left_s = cal_step_s(next);
             }
             None => self.state = DeviceState::Idle,
         }
@@ -436,6 +448,9 @@ impl Handler for FakeDevice {
         if matches!(self.state, DeviceState::Calibrating(_)) {
             return Err(CommandError::Busy);
         }
+        if kind == CalibrationKind::Anticogging && !self.settings.motor.calibrated {
+            return Err(CommandError::NotCalibrated);
+        }
         self.cal_queue = match kind {
             CalibrationKind::All => vec![
                 CalibrationKind::Resistance,
@@ -445,7 +460,7 @@ impl Handler for FakeDevice {
             k => vec![k],
         };
         self.state = DeviceState::Calibrating(self.cal_queue[0]);
-        self.cal_left_s = CAL_STEP_S;
+        self.cal_left_s = cal_step_s(self.cal_queue[0]);
         Ok(())
     }
 
@@ -527,6 +542,26 @@ mod tests {
         d.disarm().unwrap();
         assert!(!d.status().armed);
         d.save_settings().unwrap();
+    }
+
+    #[test]
+    fn anticogging_needs_encoder_calibration_and_completes() {
+        let mut d = FakeDevice::new();
+        assert_eq!(
+            d.start_calibration(CalibrationKind::Anticogging),
+            Err(CommandError::NotCalibrated)
+        );
+        d.settings.motor.calibrated = true;
+        d.start_calibration(CalibrationKind::Anticogging).unwrap();
+        assert_eq!(
+            d.status().state,
+            DeviceState::Calibrating(CalibrationKind::Anticogging)
+        );
+        for _ in 0..(ANTICOGGING_S / 0.02) as usize + 5 {
+            d.tick(0.02);
+        }
+        assert_eq!(d.status().state, DeviceState::Idle);
+        assert!(d.status().faults.is_empty());
     }
 
     #[test]

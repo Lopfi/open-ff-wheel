@@ -19,8 +19,8 @@ use crate::calibration::{
     InductanceConfig, ResistanceCalibration, ResistanceConfig,
 };
 use crate::current_loop::{CurrentLoop, CurrentLoopInput};
-use crate::step_response::{StepResponse, StepResponseConfig, StepResponseRecord, StepSummary};
 use crate::estimator::{PllEstimator, Turns};
+use crate::step_response::{StepResponse, StepResponseConfig, StepResponseRecord, StepSummary};
 use crate::transforms::Dq;
 use crate::ElectricalAngle;
 use core::f32::consts::TAU;
@@ -144,6 +144,9 @@ pub struct Outputs {
     pub result: Option<CalibrationResult>,
 }
 
+// The anticogging variant carries ≈ 1 KB of visit bitmaps; there is no heap
+// to box it into, and the controller lives in a static anyway.
+#[allow(clippy::large_enum_variant)]
 #[derive(Clone, Copy, Debug)]
 enum Mode {
     Idle,
@@ -463,7 +466,9 @@ impl MotorController {
         if let Some(mut i_ref) = i_ref {
             let Some(ea) = self.cfg.electrical else {
                 if matches!(self.mode, Mode::Step(_)) {
-                    out.result = Some(CalibrationResult::StepResponse(Err(CalError::NotCalibrated)));
+                    out.result = Some(CalibrationResult::StepResponse(Err(
+                        CalError::NotCalibrated,
+                    )));
                 }
                 self.mode = Mode::Idle;
                 return out;

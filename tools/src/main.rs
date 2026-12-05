@@ -18,8 +18,12 @@ use ffwheel_tools::device::Device;
 #[tokio::main]
 async fn main() -> Result<()> {
     let cli = Cli::parse();
-    if let Command::Params = cli.command {
-        print_params();
+    if let Command::Params { markdown } = cli.command {
+        if markdown {
+            print!("{}", ffwheel_tools::docs::settings_reference_markdown());
+        } else {
+            print_params();
+        }
         return Ok(());
     }
     let dev = Device::connect(cli.serial.as_deref(), Duration::from_millis(cli.timeout_ms))?;
@@ -70,7 +74,7 @@ async fn run(dev: &Device, cmd: Command) -> Result<()> {
     dev.info_checked().await?;
 
     match cmd {
-        Command::Info | Command::Params => unreachable!("handled above"),
+        Command::Info | Command::Params { .. } => unreachable!("handled above"),
         Command::Get { param } => {
             let v = dev.call::<GetParam>(&param).await?;
             println!("{} = {v}", param.name());

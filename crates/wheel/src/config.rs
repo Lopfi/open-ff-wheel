@@ -3,8 +3,8 @@
 
 use core::f32::consts::TAU;
 use ffb_core::{EffectGains, FfbConfig, FilterConfig};
-use foc_core::controller::CalibrationResult;
 use foc_core::anticogging::AnticoggingConfig;
+use foc_core::controller::CalibrationResult;
 use foc_core::{ElectricalAngle, MotorConfig};
 use protocol::Settings;
 use safety::{BrakeConfig, SafetyConfig, ThermalConfig};

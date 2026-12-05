@@ -258,12 +258,12 @@ Bench PSU at 12–24 V, current limit ~1 A, **small motor**, brake resistor conn
 
 ## Phase 10 — Feel & quality
 
-- [ ] Anticogging calibration (sweep, build torque lookup table, feed-forward) — big improvement for hoverboard motors
+- [x] Anticogging calibration (sweep, build torque lookup table, feed-forward) — big improvement for hoverboard motors (sim: 22× less torque ripple; table not yet persisted to flash)
 - [ ] Torque ripple / encoder nonlinearity compensation
 - [ ] Field weakening (optional, for fast spins)
-- [ ] Current-loop step-response tool in the app
+- [ ] Current-loop step-response tool in the app (firmware routine + sim test done: τ ≈ 1/bandwidth; protocol endpoint + app UI open)
 - [ ] FFB latency measurement (e.g. Wheel Check-style test)
-- [ ] Thermal model for sustained high torque
+- [x] Thermal model for sustained high torque (I²R first-order model feeds motor-temperature derating when no sensor is fitted)
 - [ ] Direct telemetry/API FFB path (optional, later)
 
 ---

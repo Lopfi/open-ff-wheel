@@ -143,8 +143,7 @@ fn anticogging_cancels_cogging_ripple() {
     for i in 0..ANTICOGGING_BINS {
         let s = (i as f32 + 0.5) / ANTICOGGING_BINS as f32 * TAU;
         let theta = ENC_OFFSET - s;
-        let expected =
-            -m.cogging_amplitude * (m.cogging_periods as f32 * theta).sin() / kt;
+        let expected = -m.cogging_amplitude * (m.cogging_periods as f32 * theta).sin() / kt;
         let got = table.bin(i);
         sxy += (expected * got) as f64;
         sxx += (expected * expected) as f64;
@@ -200,10 +199,11 @@ fn anticogging_aborts_when_blocked() {
     let mut rig = Rig::new();
     // A hand holding the wheel: large opposing torque.
     rig.b.external_torque = -3.0;
-    rig.c.command(Command::CalibrateAnticogging(AnticoggingConfig {
-        max_current: 2.0,
-        ..Default::default()
-    }));
+    rig.c
+        .command(Command::CalibrateAnticogging(AnticoggingConfig {
+            max_current: 2.0,
+            ..Default::default()
+        }));
     let mut result = None;
     for _ in 0..200_000 {
         if let Some(r) = rig.step() {

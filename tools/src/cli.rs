@@ -25,7 +25,11 @@ pub enum Command {
     /// Show firmware/protocol version, board and serial.
     Info,
     /// List all parameter names with type, range and description (offline).
-    Params,
+    Params {
+        /// Print the Markdown tables used in docs/settings-reference.md.
+        #[arg(long)]
+        markdown: bool,
+    },
     /// Read one parameter.
     Get {
         /// Parameter name, e.g. `wheel.rotation_range_deg`.

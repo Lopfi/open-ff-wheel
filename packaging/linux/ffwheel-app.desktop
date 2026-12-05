@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Open-FF-Wheel
+GenericName=Force feedback wheel configuration
+Comment=Set up, tune and update an Open-FF-Wheel direct drive wheel
+Exec=ffwheel-app
+Icon=ffwheel
+Categories=Utility;Settings;HardwareSettings;
+Terminal=false

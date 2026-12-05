@@ -18,11 +18,11 @@ pub mod transforms;
 
 pub use anticogging::{AnticoggingConfig, AnticoggingTable, ANTICOGGING_BINS};
 pub use controller::{Command, MotorConfig, MotorController};
-pub use step_response::{StepAxis, StepResponseConfig, StepResponseRecord};
 pub use current_loop::{CurrentLoop, CurrentLoopInput, CurrentLoopOutput};
 pub use estimator::{PllEstimator, PositionTracker, Turns};
 pub use open_loop::OpenLoop;
 pub use pi::Pi;
+pub use step_response::{StepAxis, StepResponseConfig, StepResponseRecord};
 pub use transforms::{AlphaBeta, Dq, SinCos};
 
 /// Converts a mechanical angle to an electrical angle.

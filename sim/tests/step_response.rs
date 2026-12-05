@@ -22,7 +22,7 @@ fn capture(bandwidth: f32, axis: StepAxis) -> (StepSummary, MotorController, Sim
             electrical: Some(ElectricalAngle {
                 pole_pairs: p,
                 inverted: false,
-                offset: (-1.0 * p as f32).rem_euclid(TAU),
+                offset: (-(p as f32)).rem_euclid(TAU),
             }),
             current_bandwidth: bandwidth,
             angle_delay_periods: 1.0,
