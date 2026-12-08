@@ -1,5 +1,6 @@
 target/
 *.bin
 *.tmp*
-*.bak
-*.lock
+*.sc.bak
+*.sc.lock
+slipring-backups/

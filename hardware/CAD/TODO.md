@@ -1,0 +1,2 @@
+- [ ] Size screwholes properly for plastic screws
+- [ ] insert all the missing screws in the CAD model
