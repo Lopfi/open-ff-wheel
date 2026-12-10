@@ -480,31 +480,6 @@
 		)
 		(uuid "2e65a902-5bbb-41a1-a16e-3ffbf0eade93")
 	)
-	(rectangle
-		(start 139.7 25.4)
-		(end 241.3 88.9)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "eb59024a-3ccf-400c-898b-b13290501608")
-	)
-	(text "SLIPRING OUT"
-		(exclude_from_sim no)
-		(at 142.24 27.94 0)
-		(effects
-			(font
-				(size 5.08 5.08)
-				(thickness 1.016)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "acfb55c2-03ee-4e5c-8fb6-2edadd2db93d")
-	)
 	(text "SLIPRING IN"
 		(exclude_from_sim no)
 		(at 27.94 27.94 0)
@@ -531,12 +506,6 @@
 		(uuid "13c4b63d-5d7e-49c2-be90-f388a622ac32")
 	)
 	(junction
-		(at 76.2 54.61)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1e0f462d-3701-42fe-accb-62a5cda405d5")
-	)
-	(junction
 		(at 105.41 59.69)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -549,18 +518,6 @@
 		(uuid "3c59757d-25e7-40ea-b460-87075c0b4b02")
 	)
 	(junction
-		(at 99.06 57.15)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "413ce876-e515-46d6-bb6c-f0d59ddf4f87")
-	)
-	(junction
-		(at 99.06 59.69)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5b95c1dc-3d75-41b6-95bd-42893174479b")
-	)
-	(junction
 		(at 111.76 57.15)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -571,12 +528,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "78f45954-8b80-4fa8-b27e-5a1f36b7eb67")
-	)
-	(junction
-		(at 76.2 62.23)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a06fe608-b637-4265-9703-06ec46050859")
 	)
 	(junction
 		(at 81.28 62.23)
@@ -628,16 +579,6 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 54.61) (xy 190.5 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1be82847-46e6-4d5b-ae23-a18ae8d9b481")
-	)
-	(wire
-		(pts
 			(xy 81.28 49.53) (xy 81.28 54.61)
 		)
 		(stroke
@@ -668,16 +609,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 59.69) (xy 63.5 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26231166-3e33-4b14-8c16-01d000182868")
-	)
-	(wire
-		(pts
 			(xy 86.36 49.53) (xy 86.36 54.61)
 		)
 		(stroke
@@ -695,16 +626,6 @@
 			(type default)
 		)
 		(uuid "28798391-99cc-4ea6-b61e-7652ef9bf4cd")
-	)
-	(wire
-		(pts
-			(xy 99.06 49.53) (xy 99.06 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c890fd2-4043-4adb-9b3e-d1b4b4a9c47a")
 	)
 	(wire
 		(pts
@@ -728,7 +649,7 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 62.23) (xy 81.28 62.23)
+			(xy 63.5 62.23) (xy 81.28 62.23)
 		)
 		(stroke
 			(width 0)
@@ -788,17 +709,7 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 62.23) (xy 76.2 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62df8b2a-8e1a-419e-a3d5-f27c0eb57117")
-	)
-	(wire
-		(pts
-			(xy 63.5 54.61) (xy 76.2 54.61)
+			(xy 63.5 54.61) (xy 81.28 54.61)
 		)
 		(stroke
 			(width 0)
@@ -828,26 +739,6 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 49.53) (xy 76.2 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7c1810a6-0e8d-430e-8067-9694b097eb23")
-	)
-	(wire
-		(pts
-			(xy 99.06 67.31) (xy 99.06 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7cacf0f6-8930-4069-85b6-5b119cd0dd6b")
-	)
-	(wire
-		(pts
 			(xy 111.76 57.15) (xy 118.11 57.15)
 		)
 		(stroke
@@ -868,63 +759,13 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 62.23) (xy 76.2 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8418b763-382e-4ac4-8cb1-4f800bf5b889")
-	)
-	(wire
-		(pts
-			(xy 177.8 62.23) (xy 190.5 62.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8539e51a-cd12-4c35-9632-0260a16b0126")
-	)
-	(wire
-		(pts
-			(xy 105.41 59.69) (xy 99.06 59.69)
+			(xy 63.5 59.69) (xy 105.41 59.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "876cab95-b320-4c6c-8360-7712c7945fa8")
-	)
-	(wire
-		(pts
-			(xy 99.06 57.15) (xy 63.5 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "89845dc2-c0aa-4dbf-abf0-87803de6be10")
-	)
-	(wire
-		(pts
-			(xy 190.5 59.69) (xy 177.8 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8c3baf2e-330a-4832-a590-9ebc6fa8b7f2")
-	)
-	(wire
-		(pts
-			(xy 190.5 57.15) (xy 177.8 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92dce3c3-48ff-48ee-b7d4-5b6343c61d44")
 	)
 	(wire
 		(pts
@@ -945,16 +786,6 @@
 			(type default)
 		)
 		(uuid "b14fd309-6714-4293-ab2f-c91770e6c60e")
-	)
-	(wire
-		(pts
-			(xy 76.2 54.61) (xy 81.28 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b9f7292d-3765-4407-ae1a-cabd6d4791ad")
 	)
 	(wire
 		(pts
@@ -988,16 +819,6 @@
 	)
 	(wire
 		(pts
-			(xy 190.5 62.23) (xy 190.5 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e84b9294-5149-4dfe-a8fb-1597ffca833a")
-	)
-	(wire
-		(pts
 			(xy 105.41 49.53) (xy 105.41 57.15)
 		)
 		(stroke
@@ -1008,7 +829,7 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 57.15) (xy 105.41 57.15)
+			(xy 63.5 57.15) (xy 105.41 57.15)
 		)
 		(stroke
 			(width 0)
@@ -1016,17 +837,7 @@
 		)
 		(uuid "f4c6b911-9949-4448-867e-a5d35baf8588")
 	)
-	(wire
-		(pts
-			(xy 190.5 49.53) (xy 190.5 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe8bf94b-9be0-480d-abd0-06ce1c247478")
-	)
-	(label "GND_A"
+	(label "I_GND"
 		(at 36.83 87.63 0)
 		(effects
 			(font
@@ -1037,6 +848,46 @@
 			(justify left bottom)
 		)
 		(uuid "01242267-831b-49cc-81a1-5337c4b49963")
+	)
+	(label "I_GND"
+		(at 64.77 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "33da86c1-b85c-4a51-861b-46137e8ba51a")
+	)
+	(label "I_CAN_L"
+		(at 64.77 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3cd23db1-3b12-4e1e-9486-b756115d81c6")
+	)
+	(label "I_24V"
+		(at 64.77 54.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4ae2e85a-56fc-441a-986f-6018aefcb23d")
+	)
+	(label "I_CAN_H"
+		(at 64.77 57.15 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a17a6cac-036c-4de0-8d1d-dad222852111")
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
@@ -1151,7 +1002,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 123.19 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -1198,163 +1049,6 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 190.5 67.31 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2691e305-7d5a-4429-84bb-e19d25d634bc")
-		(property "Reference" "TP8"
-			(at 193.04 69.3419 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "GND"
-			(at 193.04 71.8819 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
-			(at 185.42 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 185.42 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "36524dc9-ae05-4de5-b41e-a939f5a69a5b")
-		)
-		(instances
-			(project "slipring"
-				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
-					(reference "TP8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 99.06 49.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "27c03466-061f-48ce-9932-900176f600ba")
-		(property "Reference" "TP2"
-			(at 97.028 41.402 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CAN_H"
-			(at 97.028 43.942 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
-			(at 104.14 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 99.06 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c4583803-9b4f-4904-9fa4-7a70b3375feb")
-		)
-		(instances
-			(project "slipring"
-				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
-					(reference "TP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
 		(at 91.44 67.31 180)
 		(unit 1)
 		(body_style 1)
@@ -1386,7 +1080,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 86.36 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -1464,7 +1158,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 91.44 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -1511,84 +1205,6 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 190.5 59.69 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3b5f75ac-6adf-4368-9644-8a44e841ea94")
-		(property "Reference" "TP7"
-			(at 193.294 61.722 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CAN_L"
-			(at 193.294 64.262 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
-			(at 190.5 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 64.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 59.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0c1d9973-2e9c-4693-a9cd-efa4373b2f66")
-		)
-		(instances
-			(project "slipring"
-				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
-					(reference "TP7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
 		(at 111.76 67.31 180)
 		(unit 1)
 		(body_style 1)
@@ -1620,7 +1236,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 106.68 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -1660,241 +1276,6 @@
 			(project "slipring"
 				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
 					(reference "TP16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 190.5 49.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "43ae1bc9-92e2-47ec-acc4-4eb2cc4f4220")
-		(property "Reference" "TP5"
-			(at 193.04 44.9579 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "24V"
-			(at 193.04 47.4979 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
-			(at 195.58 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 195.58 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "95d83d4c-0b0d-461a-abfe-271685024c07")
-		)
-		(instances
-			(project "slipring"
-				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
-					(reference "TP5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 190.5 57.15 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4cbcfaad-0a3b-4079-8fc4-7116f62aaf8a")
-		(property "Reference" "TP6"
-			(at 194.818 53.34 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CAN_H"
-			(at 194.818 55.88 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
-			(at 190.5 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 190.5 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 190.5 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4fc38e3d-6ac3-4330-83fe-9a189ba3b867")
-		)
-		(instances
-			(project "slipring"
-				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
-					(reference "TP6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 76.2 49.53 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5e58bcd5-dc49-45d2-9121-f68611d7df5d")
-		(property "Reference" "TP1"
-			(at 74.676 41.402 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "24V"
-			(at 74.676 43.942 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
-			(at 81.28 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 81.28 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 76.2 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "90bd29ce-26f5-4ba5-b2a8-cfa8d0d443c9")
-		)
-		(instances
-			(project "slipring"
-				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
-					(reference "TP1")
 					(unit 1)
 				)
 			)
@@ -2014,7 +1395,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Library:5055680471"
 			(at 58.42 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -2101,7 +1482,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 110.49 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -2148,84 +1529,6 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 76.2 67.31 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "764e565f-269e-465c-8f8f-cecd9b476159")
-		(property "Reference" "TP4"
-			(at 74.676 72.644 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "GND"
-			(at 74.676 75.184 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
-			(at 71.12 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 76.2 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f2419e1a-841c-4a15-88e4-237e2232aa2f")
-		)
-		(instances
-			(project "slipring"
-				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
-					(reference "TP4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
 		(at 111.76 49.53 0)
 		(unit 1)
 		(body_style 1)
@@ -2257,7 +1560,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 116.84 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -2304,84 +1607,6 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 99.06 67.31 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "87cfb9a5-55ef-4048-a7b5-496dd5e93253")
-		(property "Reference" "TP3"
-			(at 98.044 72.898 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "CAN_L"
-			(at 98.044 75.438 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
-			(at 93.98 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 99.06 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6d301ce4-e442-404b-82b1-a0ecd98974e4")
-		)
-		(instances
-			(project "slipring"
-				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
-					(reference "TP3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
 		(at 91.44 49.53 0)
 		(unit 1)
 		(body_style 1)
@@ -2413,7 +1638,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 96.52 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -2491,7 +1716,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 86.36 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -2531,94 +1756,6 @@
 			(project "slipring"
 				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
 					(reference "TP9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
-		(at 172.72 57.15 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9d5659e1-522c-434e-8c31-449e27a3dab7")
-		(property "Reference" "J4"
-			(at 170.18 57.1499 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Conn_01x04"
-			(at 170.18 59.6899 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 172.72 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 172.72 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "7b389c6d-072b-4b3c-9667-5f74a68211f6")
-		)
-		(pin "3"
-			(uuid "ccf6519d-7ab0-4749-ba5f-01d9a3732cd9")
-		)
-		(pin "1"
-			(uuid "09f79ec6-ec46-452e-8404-46cb94958504")
-		)
-		(pin "4"
-			(uuid "450497a6-c29d-4c41-8669-97127986a9b5")
-		)
-		(instances
-			(project "slipring"
-				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
-					(reference "J4")
 					(unit 1)
 				)
 			)
@@ -2737,7 +1874,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 113.03 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -2815,7 +1952,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 81.28 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -2893,7 +2030,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 76.2 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -2971,7 +2108,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D4.0mm_Drill2.0mm"
+		(property "Footprint" "Library:Pogo Pin"
 			(at 100.33 67.31 0)
 			(hide yes)
 			(show_name no)

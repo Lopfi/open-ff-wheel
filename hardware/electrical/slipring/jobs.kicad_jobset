@@ -1,0 +1,61 @@
+{
+  "jobs": [
+    {
+      "description": "",
+      "id": "3f330efb-f6f4-4d71-bc69-4731d086a557",
+      "settings": {
+        "board_only": false,
+        "board_outlines_chaining_epsilon": 0.01,
+        "component_filter": "",
+        "cut_vias_in_body": false,
+        "description": "",
+        "export_board_body": true,
+        "export_components": true,
+        "export_inner_copper": false,
+        "export_pads": true,
+        "export_silkscreen": true,
+        "export_soldermask": true,
+        "export_tracks": true,
+        "export_zones": true,
+        "extra_pad_thickness": true,
+        "fill_all_vias": false,
+        "format": "step",
+        "fuse_shapes": true,
+        "has_user_origin": false,
+        "include_dnp": true,
+        "include_unspecified": true,
+        "net_filter": "",
+        "occt_format": 0,
+        "optimize_step": true,
+        "output_filename": "",
+        "overwrite": true,
+        "subst_models": true,
+        "use_defined_origin": false,
+        "use_drill_origin": false,
+        "use_grid_origin": true,
+        "use_pcb_center_origin": false,
+        "user_origin.x": 0.0,
+        "user_origin.y": 0.0,
+        "variant": "",
+        "vrml_model_dir": "",
+        "vrml_relative_paths": false,
+        "vrml_units": "m"
+      },
+      "type": "pcb_export_3d"
+    }
+  ],
+  "meta": {
+    "version": 1
+  },
+  "outputs": [
+    {
+      "description": "Export",
+      "id": "b4bdb096-0875-48c9-a8de-83622fae9348",
+      "only": [],
+      "settings": {
+        "output_path": "export"
+      },
+      "type": "folder"
+    }
+  ]
+}
