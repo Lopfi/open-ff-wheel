@@ -1,2 +1,4 @@
 - [ ] Size screwholes properly for plastic screws
 - [ ] insert all the missing screws in the CAD model
+- [ ] Update lower bearing for the correct one
+- [ ] Think of a good way to fix the shaft in the 3d print (is press fit enough? or maybe internal threads and a screw from above?)

@@ -3,4 +3,4 @@ target/
 *.tmp*
 *.sc.bak
 *.sc.lock
-slipring-backups/
+*-backups/

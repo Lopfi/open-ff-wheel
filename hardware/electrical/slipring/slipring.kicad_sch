@@ -469,6 +469,18 @@
 		)
 	)
 	(rectangle
+		(start 152.4 25.4)
+		(end 254 88.9)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "2c8a2529-9f83-43a1-8317-6bbf35582338")
+	)
+	(rectangle
 		(start 25.4 25.4)
 		(end 127 88.9)
 		(stroke
@@ -479,6 +491,19 @@
 			(type none)
 		)
 		(uuid "2e65a902-5bbb-41a1-a16e-3ffbf0eade93")
+	)
+	(text "SLIPRING OUT"
+		(exclude_from_sim no)
+		(at 154.94 27.94 0)
+		(effects
+			(font
+				(size 5.08 5.08)
+				(thickness 1.016)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "42174b83-e7c6-4dd3-83e9-f5563d38fd55")
 	)
 	(text "SLIPRING IN"
 		(exclude_from_sim no)
@@ -518,10 +543,28 @@
 		(uuid "3c59757d-25e7-40ea-b460-87075c0b4b02")
 	)
 	(junction
+		(at 43.18 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4f1b7438-a6dc-410f-9502-08beb441daf3")
+	)
+	(junction
+		(at 162.56 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "531f246f-78c1-4e13-9436-1244e9cfbf30")
+	)
+	(junction
 		(at 111.76 57.15)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5cb37dfb-03db-4ecd-b9ff-a3cfa292866b")
+	)
+	(junction
+		(at 185.42 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "72642d91-5304-4801-88cb-abc2b8db3e64")
 	)
 	(junction
 		(at 111.76 59.69)
@@ -530,16 +573,34 @@
 		(uuid "78f45954-8b80-4fa8-b27e-5a1f36b7eb67")
 	)
 	(junction
+		(at 50.8 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "85c1ebef-1141-489d-9883-f5872aec72fd")
+	)
+	(junction
 		(at 81.28 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a8398765-e162-42b3-ba14-f5cda61e515c")
 	)
 	(junction
+		(at 170.18 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b118e9ec-35b5-45ea-b677-43501aa459ed")
+	)
+	(junction
 		(at 86.36 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b2c5dc03-e974-4231-96fc-66dadd3edfe3")
+	)
+	(junction
+		(at 177.8 87.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c305584a-a683-44fd-8856-a59822a50bb1")
 	)
 	(junction
 		(at 35.56 87.63)
@@ -576,6 +637,26 @@
 			(type default)
 		)
 		(uuid "0af8f411-a4d9-4188-afd7-123f12da721c")
+	)
+	(wire
+		(pts
+			(xy 185.42 87.63) (xy 177.8 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1144ea20-6d79-4f3b-b5b8-e978158a18c2")
+	)
+	(wire
+		(pts
+			(xy 177.8 85.09) (xy 177.8 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b285f19-92ee-4396-b764-f31034b7c438")
 	)
 	(wire
 		(pts
@@ -639,6 +720,26 @@
 	)
 	(wire
 		(pts
+			(xy 190.5 62.23) (xy 208.28 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33c17130-f51b-49d6-9ddc-bd4459bbe2fe")
+	)
+	(wire
+		(pts
+			(xy 50.8 87.63) (xy 43.18 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "377783be-22ef-4bd2-b171-6bb4c3f52d90")
+	)
+	(wire
+		(pts
 			(xy 111.76 49.53) (xy 111.76 57.15)
 		)
 		(stroke
@@ -646,6 +747,26 @@
 			(type default)
 		)
 		(uuid "378b55cd-cc0b-4f30-a73e-aa15b72d91ec")
+	)
+	(wire
+		(pts
+			(xy 190.5 57.15) (xy 208.28 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37c44a1c-f72e-46ab-82a3-846f7f2800bf")
+	)
+	(wire
+		(pts
+			(xy 185.42 85.09) (xy 185.42 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3afbed15-eb17-4d2a-9212-b2eaf3728b12")
 	)
 	(wire
 		(pts
@@ -676,6 +797,16 @@
 			(type default)
 		)
 		(uuid "4b29994c-a165-421d-9e53-4af8ee65327c")
+	)
+	(wire
+		(pts
+			(xy 50.8 85.09) (xy 50.8 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f22a310-12ae-4003-87ed-a0ab24e36c7d")
 	)
 	(wire
 		(pts
@@ -729,6 +860,16 @@
 	)
 	(wire
 		(pts
+			(xy 58.42 87.63) (xy 50.8 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b418a73-335e-4115-90b7-6b7a85fdea7b")
+	)
+	(wire
+		(pts
 			(xy 35.56 85.09) (xy 35.56 87.63)
 		)
 		(stroke
@@ -736,6 +877,36 @@
 			(type default)
 		)
 		(uuid "71fa33ad-c81b-49a2-bd0d-ef2d1e89a851")
+	)
+	(wire
+		(pts
+			(xy 190.5 54.61) (xy 208.28 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7668c039-9342-427f-850b-4135ec8692c7")
+	)
+	(wire
+		(pts
+			(xy 190.5 59.69) (xy 208.28 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7bb9331b-b1a3-4b77-99d7-bc1d881276dd")
+	)
+	(wire
+		(pts
+			(xy 177.8 87.63) (xy 170.18 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7bfec41a-54fa-42dd-9c43-99fed4d38be1")
 	)
 	(wire
 		(pts
@@ -759,6 +930,16 @@
 	)
 	(wire
 		(pts
+			(xy 154.94 85.09) (xy 154.94 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82b0cae3-9b0d-4f29-977e-f7d8cadddb59")
+	)
+	(wire
+		(pts
 			(xy 63.5 59.69) (xy 105.41 59.69)
 		)
 		(stroke
@@ -766,6 +947,26 @@
 			(type default)
 		)
 		(uuid "876cab95-b320-4c6c-8360-7712c7945fa8")
+	)
+	(wire
+		(pts
+			(xy 193.04 85.09) (xy 193.04 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3650772-9326-4b5f-abbe-eddd0ec8a9d2")
+	)
+	(wire
+		(pts
+			(xy 154.94 87.63) (xy 162.56 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5b378ab-08db-466e-8bf2-42d1e55203c4")
 	)
 	(wire
 		(pts
@@ -786,6 +987,46 @@
 			(type default)
 		)
 		(uuid "b14fd309-6714-4293-ab2f-c91770e6c60e")
+	)
+	(wire
+		(pts
+			(xy 193.04 87.63) (xy 185.42 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7545ec2-52c0-4acb-a246-8434011e0e6d")
+	)
+	(wire
+		(pts
+			(xy 162.56 87.63) (xy 170.18 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7aae9b6-6b27-4821-bcb9-d071a1940151")
+	)
+	(wire
+		(pts
+			(xy 170.18 87.63) (xy 170.18 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c90a176c-882d-426c-8031-5ee185790748")
+	)
+	(wire
+		(pts
+			(xy 58.42 85.09) (xy 58.42 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ccfd29a0-ce56-499f-b72f-019b4383c357")
 	)
 	(wire
 		(pts
@@ -837,6 +1078,16 @@
 		)
 		(uuid "f4c6b911-9949-4448-867e-a5d35baf8588")
 	)
+	(wire
+		(pts
+			(xy 162.56 85.09) (xy 162.56 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd353a68-0520-46ed-82aa-927364ae063a")
+	)
 	(label "I_GND"
 		(at 36.83 87.63 0)
 		(effects
@@ -869,6 +1120,16 @@
 		)
 		(uuid "3cd23db1-3b12-4e1e-9486-b756115d81c6")
 	)
+	(label "O_CAN_H"
+		(at 208.28 57.15 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3ec6f099-97ca-4b92-913c-70eb427b6e9c")
+	)
 	(label "I_24V"
 		(at 64.77 54.61 0)
 		(effects
@@ -879,6 +1140,16 @@
 		)
 		(uuid "4ae2e85a-56fc-441a-986f-6018aefcb23d")
 	)
+	(label "O_GND"
+		(at 208.28 62.23 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "72d75107-60ce-407f-86ea-bfda77263aff")
+	)
 	(label "I_CAN_H"
 		(at 64.77 57.15 0)
 		(effects
@@ -888,6 +1159,38 @@
 			(justify left bottom)
 		)
 		(uuid "a17a6cac-036c-4de0-8d1d-dad222852111")
+	)
+	(label "O_24V"
+		(at 208.28 54.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c85db62c-cfd3-4996-8213-3c9ce5fc1b1f")
+	)
+	(label "O_GND"
+		(at 163.83 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "def57cec-83c7-444d-804d-888f8888841e")
+	)
+	(label "O_CAN_L"
+		(at 208.28 59.69 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f4bb681e-f8e8-4f92-b0b6-388ec8a48181")
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
@@ -964,6 +1267,86 @@
 			(project "slipring"
 				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
 					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 177.8 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "13d4b1bf-7844-4cc2-ae98-34874ec6d363")
+		(property "Reference" "H7"
+			(at 180.34 80.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 180.34 82.5499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+			(at 177.8 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 177.8 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "07068589-ef9b-4ff3-aa9d-b49484263f16")
+		)
+		(instances
+			(project "slipring"
+				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
+					(reference "H7")
 					(unit 1)
 				)
 			)
@@ -1282,6 +1665,174 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 185.42 57.15 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5a548790-4d39-4489-a51b-ce76e087af16")
+		(property "Reference" "J4"
+			(at 182.88 57.1499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Conn_01x04"
+			(at 182.88 59.6899 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Library:5055680471"
+			(at 185.42 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 185.42 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "105a04f3-c9d0-453c-86d1-d11ef4b4f2c8")
+		)
+		(pin "3"
+			(uuid "7d7c98ee-0550-4b43-aea4-08ec15407a84")
+		)
+		(pin "1"
+			(uuid "901856b0-1960-4563-bc07-37a8c1519aca")
+		)
+		(pin "4"
+			(uuid "1093637d-d85a-47e7-b505-ac8308c173ce")
+		)
+		(instances
+			(project "slipring"
+				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 193.04 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "60184d5b-ba83-47ba-9def-0b78fbfceb65")
+		(property "Reference" "H9"
+			(at 195.58 80.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 195.58 82.5499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+			(at 193.04 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 193.04 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 193.04 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "11022b3c-2250-4551-8482-c28d25c51d39")
+		)
+		(instances
+			(project "slipring"
+				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
+					(reference "H9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
 		(at 35.56 82.55 0)
 		(unit 1)
@@ -1444,6 +1995,86 @@
 			(project "slipring"
 				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
 					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 154.94 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6c187f64-1a3c-4f54-a679-2632fa462f4c")
+		(property "Reference" "H4"
+			(at 157.48 80.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 157.48 82.5499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+			(at 154.94 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 154.94 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b4ac325f-46de-48a8-bc7b-38b979d41dd0")
+		)
+		(instances
+			(project "slipring"
+				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
+					(reference "H4")
 					(unit 1)
 				)
 			)
@@ -1763,6 +2394,86 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
+		(at 170.18 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9c4cc9ea-34d6-49e3-ab39-61900d510c24")
+		(property "Reference" "H6"
+			(at 172.72 80.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 172.72 82.5499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+			(at 170.18 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 170.18 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b5b2db1-f839-405f-8ebf-1ac85d90e26a")
+		)
+		(instances
+			(project "slipring"
+				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
+					(reference "H6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
 		(at 27.94 82.55 0)
 		(unit 1)
 		(body_style 1)
@@ -1836,6 +2547,86 @@
 			(project "slipring"
 				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
 					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 185.42 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a266b676-0b63-4b9b-9782-bf5703d16d25")
+		(property "Reference" "H8"
+			(at 187.96 80.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 187.96 82.5499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+			(at 185.42 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 185.42 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "19f23b7b-5694-4997-b8d8-1a42bf2b2ebc")
+		)
+		(instances
+			(project "slipring"
+				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
+					(reference "H8")
 					(unit 1)
 				)
 			)
@@ -2076,6 +2867,166 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 58.42 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d6a640fd-4dcb-4dbf-ad35-90db30c088af")
+		(property "Reference" "H11"
+			(at 60.96 80.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 60.96 82.5499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+			(at 58.42 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 58.42 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bd56f540-cad3-4a93-a4e0-0b9df547ca26")
+		)
+		(instances
+			(project "slipring"
+				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
+					(reference "H11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 162.56 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d7df13a9-ecc8-4232-b5aa-640a519f49db")
+		(property "Reference" "H5"
+			(at 165.1 80.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 165.1 82.5499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+			(at 162.56 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 162.56 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0014decb-9dfb-4565-8f1b-28170792c0e4")
+		)
+		(instances
+			(project "slipring"
+				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
+					(reference "H5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 105.41 67.31 180)
 		(unit 1)
@@ -2148,6 +3099,86 @@
 			(project "slipring"
 				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
 					(reference "TP15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 50.8 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fe2112aa-026a-4fab-959b-c1e92d955058")
+		(property "Reference" "H10"
+			(at 53.34 80.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole_Pad"
+			(at 53.34 82.5499 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+			(at 50.8 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole with connection"
+			(at 50.8 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c3f40cc3-8ba8-4e07-9e1c-0c40bb12ba78")
+		)
+		(instances
+			(project "slipring"
+				(path "/27b33492-1a0f-4179-99bc-8484633520b5"
+					(reference "H10")
 					(unit 1)
 				)
 			)
