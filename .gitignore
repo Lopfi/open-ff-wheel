@@ -4,3 +4,5 @@ target/
 *.sc.bak
 *.sc.lock
 *-backups/
+production/
+*.lck
